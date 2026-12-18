@@ -1,0 +1,118 @@
+{
+  "reply": {
+    "type": "object",
+    "required": [
+      "thought",
+      "actions"
+    ],
+    "properties": {
+      "thought": {
+        "type": "string"
+      },
+      "actions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+          "$ref": "#/$defs/action"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "action": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/lightroom"
+        },
+        {
+          "$ref": "#/$defs/terminate"
+        }
+      ]
+    },
+    "lightroom": {
+      "type": "object",
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "Lightroom"
+        },
+        "arguments": {
+          "type": "object",
+          "required": [
+            "image"
+          ],
+          "properties": {
+            "image": {
+              "type": "string",
+              "pattern": "^img_[1-9][0-9]*$"
+            },
+            "global_adjust_params": {
+              "type": "object"
+            },
+            "mask_tool": {
+              "type": "object",
+              "required": [
+                "name",
+                "params"
+              ],
+              "properties": {
+                "name": {
+                  "enum": [
+                    "LinearMaskParam",
+                    "SemanticTarget",
+                    "AISegment",
+                    "RaypathTarget",
+                    "CompositeTarget",
+                    "EndpointRegionTarget"
+                  ]
+                },
+                "params": {
+                  "type": "object"
+                }
+              }
+            },
+            "local_adjust_params": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "terminate": {
+      "type": "object",
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "Terminate"
+        },
+        "arguments": {
+          "type": "object",
+          "required": [
+            "image"
+          ],
+          "properties": {
+            "image": {
+              "type": "string"
+            },
+            "status": {
+              "const": "done"
+            }
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "第一步 Lightroom 使用 global_adjust_params。",
+    "之后的 Lightroom 使用 mask_tool 和 local_adjust_params。",
+    "标注里只保留与 Lightroom 默认值不同的滑杆。",
+    "Terminate 不再改参数，image 指向当前最后一张图。"
+  ]
+}

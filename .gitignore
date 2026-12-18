@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+checkpoints/
+experiment/
+*.log
+
+# Photographs and full annotations live on Hugging Face, not in this repo.
+Data/dataset/media/
+Data/dataset/annotations/
+Data/dataset/.cache/
